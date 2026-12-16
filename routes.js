@@ -1,0 +1,1 @@
+if(location.hash==='#invention')location.replace('invention.html');

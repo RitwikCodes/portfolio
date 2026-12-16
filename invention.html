@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rear speed display | Ritwik</title><link rel="icon" href="favicon.svg"><link rel="stylesheet" href="style.css"><body class="patent-page"><nav><a class="brand" href="index.html" aria-label="Ritwik home">R<span>.</span></a><a href="index.html#about">Back to About</a><a href="index.html#work">Projects</a></nav><main><section id="invention">
+<div class="origin">
+<small>INDIAN PATENT · IN 599067 B1</small>
+<h1>A speedometer for the driver behind</h1>
+<p>I was eight when I had the idea. On a mountain road, the driver of our car was still learning and wasn’t sure how fast to go. I wondered why we could see our own speed but couldn’t tell how fast the car ahead was moving.</p>
+<p>What if that car had a speedometer on its rear windscreen?</p>
+<p>I fitted a bicycle speedometer to a remote-controlled car to measure its actual speed. At the IGNITE event, the team built a full-size prototype on a real car. The invention earned me the 2017 Dr. A. P. J. Abdul Kalam IGNITE Award.</p>
+</div>
+<figure class="mountains">
+<svg viewBox="0 0 600 415" role="img" aria-label="Illustration of the rear speed display seen from a following car on a mountain road">
+<defs>
+<linearGradient id="sunset" x2="0" y2="1"><stop stop-color="#f69a71"/><stop offset="1" stop-color="#ffe9ab"/></linearGradient>
+<g id="pine"><path d="M0 0l-14 31h7l-14 29h17v16h8V60h17L7 31h7Z"/></g>
+</defs>
+<path fill="url(#sunset)" d="M0 0H600V245H0Z"/>
+<circle cx="412" cy="90" r="55" fill="#fff9c3"/>
+<path fill="#b57889" d="M0 133L94 32 172 111 239 63 323 146 372 115 409 137 522 44 600 118V252H0Z"/>
+<path fill="#ffe6c1" d="M56 73l38-41 44 45-31-12-8 14-12-20ZM495 67l27-23 38 36-31-12-6 10-8-16Z"/>
+<path fill="#645486" d="M0 68Q118 157 242 177L358 205Q508 94 600 86V270H0Z"/>
+<path fill="#263564" d="M0 101Q160 216 302 217Q474 198 600 116V280H0Z"/>
+<g fill="#121f41"><use href="#pine" x="24" y="95"/><use href="#pine" x="62" y="132"/><use href="#pine" x="87" y="153"/><use href="#pine" x="505" y="152"/><use href="#pine" x="553" y="119"/><use href="#pine" x="586" y="115"/><path d="M0 147L300 232 600 151V415H0Z"/></g>
+<path fill="#484b68" d="M265 217H335L640 415H-40Z"/>
+<path stroke="#fff5db" stroke-width="5" d="M270 218L12 415M330 218L588 415"/>
+<path class="dashes" d="M300 242V440" stroke="#ffda92" stroke-width="9" stroke-dasharray="36 36"/>
+<g fill="#101934"><rect x="181" y="271" width="37" height="56" rx="10"/><rect x="382" y="271" width="37" height="56" rx="10"/><path d="M192 219h-26q-17-18 4-18h22ZM408 219h26q17-18-4-18h-22Z"/></g>
+<path fill="#eaf2ff" stroke="#16213f" stroke-width="5" d="M184 297V230L200 209 220 152Q225 139 250 139H350Q375 139 380 152L400 209 416 230V297Q300 315 184 297Z"/>
+<path fill="#101934" d="M210 209L229 155Q300 148 371 155L390 209Z"/>
+<text id="displaySpeed" x="300" y="197" text-anchor="middle" fill="#d0ff48" font-size="41" font-family="mono,monospace">35</text>
+<text x="300" y="231" text-anchor="middle" font-size="14" font-family="mono,monospace" fill="#152044">km/h</text>
+<path fill="#e13d42" d="M187 235H251L235 254H187ZM413 235H349L365 254H413Z"/>
+<rect x="264" y="254" width="72" height="19" fill="#a3b4d1" rx="4"/>
+<path fill="#172345" d="M185 280H415V300H185Z"/>
+</svg>
+<figcaption><label for="pace">Adjust the car’s speed</label><output for="pace" id="reading">35 km/h</output><input id="pace" type="range" min="0" max="80" value="35" step="1"><span>Illustration of the rear display · Simulated speed</span></figcaption>
+</figure>
+<div class="record"><div><b>Inventor · Ritwik</b><span>Patentee · Rishi Raj</span><span>Filed 19 December 2017 · Granted 13 August 2026</span></div>
+<a href="patent-record.png" target="_blank" rel="noopener">Patent record</a><a href="patent-certificate.png" target="_blank" rel="noopener">Grant certificate</a></div>
+</section></main><script>
+const pace=document.getElementById('pace');
+function illustrate(){
+ const speed=Number(pace.value);
+ document.getElementById('displaySpeed').textContent=speed;
+ document.getElementById('reading').textContent=speed+' km/h';
+ pace.setAttribute('aria-valuetext',speed+' kilometres per hour');
+ const lane=document.querySelector('.dashes');
+ lane.style.animationDuration=(26/Math.max(speed,1))+'s';
+ lane.style.animationPlayState=speed?'running':'paused'
+}
+pace.addEventListener('input',illustrate);illustrate()
+</script></body></html>
